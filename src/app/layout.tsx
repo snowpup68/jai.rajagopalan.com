@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { site, cloudflareAnalyticsToken } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,6 +32,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        {cloudflareAnalyticsToken && (
+          <script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={`{"token": "${cloudflareAnalyticsToken}"}`}
+          />
+        )}
       </body>
     </html>
   );
