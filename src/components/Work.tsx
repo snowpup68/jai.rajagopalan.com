@@ -13,11 +13,11 @@ type Era = {
 
 const eras: Era[] = [
   {
-    years: "2024 —",
+    years: "2024 — 2026",
     name: "Consulting",
     roles: [
       {
-        when: "Mar 2024 —",
+        when: "Mar 2024 — Nov 2026",
         title: "Product Management Consultant",
         org: "Ripple Group, Inc. · Remote",
         what: "Client delivery for agentic AI projects in service businesses — requirements and specifications through to rollout, with agents running real operational workflows. Earlier in the engagement, the architectural design and system mapping for porting a core rent-to-own application to AWS: the cloud infrastructure and application architecture documentation guiding deployment, technical steering of an offshore development team, and the onshore client relationships.",

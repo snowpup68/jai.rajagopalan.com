@@ -5,7 +5,7 @@ export default function Contact() {
     <section id="contact">
       <p className="eyebrow">05 — Contact</p>
       <h2 className="section-title">Say hello</h2>
-      <p className="section-intro">Best by email.</p>
+      <p className="section-intro">Available for new work from January 2027. Best by email.</p>
 
       <ul className="contact-lines">
         <li>

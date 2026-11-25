@@ -16,7 +16,7 @@ export default function Hero() {
         </p>
         <ul className="meta">
           <li>Chicago &amp; Bengaluru</li>
-          <li>Consulting</li>
+          <li>Available for consulting</li>
           <li>English · Deutsch · Français</li>
         </ul>
       </div>
