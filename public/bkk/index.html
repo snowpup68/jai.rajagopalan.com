@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>BKK</title>
+<link rel="manifest" href="/bkk/manifest.webmanifest">
+<meta name="theme-color" content="#120F18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BKK">
+<link rel="apple-touch-icon" href="/bkk/icon-180.png">
+<link rel="icon" href="/bkk/icon-192.png">
+<style>
+:root{
+  --ground:#12101A; --surface:#1C1826; --surface-2:#262032; --ink:#EDE8F2; --muted:#9A92A8; --line:#332C40;
+  --orchid:#E985C4; --orchid-soft:#381531;
+  --ok:#6FD39A; --ok-soft:#14321F; --warn:#F0B35A; --warn-soft:#352811; --crit:#F2877E; --crit-soft:#3C1A17;
+  --cnx:#5FC0D4; --cnx-soft:#123039;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--body)}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 24px;max-width:620px;margin:0 auto}
+h1{font-size:19px;margin:0;letter-spacing:-.01em}
+h2{font-size:13px;margin:26px 0 10px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:600}
+h3{font-size:16px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+a{color:var(--orchid)}
+:focus-visible{outline:2px solid var(--orchid);outline-offset:2px}
+
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+header .clock{font:500 13px var(--mono);color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card.hot{border-color:var(--orchid);background:var(--orchid-soft)}
+.card.warn{border-color:var(--warn);background:var(--warn-soft)}
+.card.crit{border-color:var(--crit);background:var(--crit-soft)}
+.when{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.card.hot .when{color:var(--orchid)}
+.card.warn .when{color:var(--warn)}
+.card.crit .when{color:var(--crit)}
+.detail{font-size:14.5px;color:var(--muted);margin-top:8px;white-space:pre-line}
+.where{font-size:14px;margin-top:8px}
+
+.pill{display:inline-block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);margin:0 6px 6px 0}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)}
+.pill.cnx{background:var(--cnx-soft);color:var(--cnx)}
+
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:2px 0 4px}
+
+ul.check{list-style:none;margin:10px 0 0;padding:0}
+ul.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+ul.check li:first-child{border-top:0}
+ul.check .bx{flex:0 0 20px;height:20px;border:2px solid var(--muted);border-radius:5px;margin-top:1px;display:grid;place-items:center;font-size:13px;color:transparent;transition:background .12s,border-color .12s}
+ul.check li.done .bx{background:var(--ok);border-color:var(--ok);color:var(--ground)}
+ul.check li.done{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+
+.day{border-top:1px solid var(--line);padding:12px 0}
+.day:first-child{border-top:0}
+.day .dh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;cursor:pointer}
+.day .dd{font:600 13px var(--mono);color:var(--muted)}
+.day .dt{font-weight:600;font-size:15.5px}
+.day .body{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.day .body div{padding:5px 0}
+.day .body b{font:600 12px var(--mono);color:var(--ink);margin-right:8px}
+.day.today{background:var(--surface);margin-inline:-12px;padding-inline:12px;border-radius:12px;border-top-color:transparent}
+.day.today .dt{color:var(--orchid)}
+
+.venue{border-top:1px solid var(--line);padding:13px 0}
+.venue:first-child{border-top:0}
+.venue .vn{font-weight:600}
+.venue .va{font-size:14px;color:var(--muted);margin-top:3px}
+.venue .vt{margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 13px var(--body);padding:7px 12px;border-radius:9px;background:var(--surface-2);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,16,26,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:600 11px var(--body);padding:9px 2px 8px;cursor:pointer;display:grid;gap:3px;justify-items:center;letter-spacing:.03em}
+nav button .ic{font-size:17px;line-height:1}
+nav button[aria-selected="true"]{color:var(--orchid)}
+[hidden]{display:none!important}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1 id="hdr">Bangkok</h1>
+    <span class="clock" id="clock"></span>
+  </header>
+
+  <section id="v-now"></section>
+  <section id="v-days" hidden></section>
+  <section id="v-places" hidden></section>
+  <section id="v-rules" hidden></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<nav role="tablist">
+  <button role="tab" data-v="now" aria-selected="true"><span class="ic">◉</span>Now</button>
+  <button role="tab" data-v="days" aria-selected="false"><span class="ic">▤</span>Days</button>
+  <button role="tab" data-v="places" aria-selected="false"><span class="ic">◈</span>Places</button>
+  <button role="tab" data-v="rules" aria-selected="false"><span class="ic">✸</span>Rules</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+const TZ="Asia/Bangkok", IN="Asia/Kolkata";
+
+/* ---------- time ---------- */
+// Wall-clock in a zone, as {y,m,d,hh,mm} — works regardless of the phone's own zone.
+function parts(zone, date){
+  const f=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+  const o={}; for(const p of f.formatToParts(date)) if(p.type!=="literal") o[p.type]=p.value;
+  return {y:+o.year,m:+o.month,d:+o.day,hh:+(o.hour==="24"?"0":o.hour),mm:+o.minute};
+}
+// Bangkok is UTC+7 year-round, India UTC+5:30 — neither observes DST, so a fixed offset is exact.
+const ms=(s,off)=>Date.parse(s+off);
+const BKK="+07:00", IST="+05:30";
+const now=()=>Date.now();
+function fmtBkk(d){const p=parts(TZ,d);return String(p.hh).padStart(2,"0")+":"+String(p.mm).padStart(2,"0")}
+function dayKey(zone,d){const p=parts(zone,d);return p.y+"-"+String(p.m).padStart(2,"0")+"-"+String(p.d).padStart(2,"0")}
+function daysBetween(aKey,bKey){return Math.round((Date.parse(bKey+"T00:00:00Z")-Date.parse(aKey+"T00:00:00Z"))/864e5)}
+
+/* ---------- data ---------- */
+// Timed items use Bangkok wall-clock unless marked ist:true (Bengaluru, before departure).
+const EV=[
+ {d:"2026-12-09",all:1,t:"Chiang Mai card charged",k:"",x:"Le Bis takes payment today. Free cancellation ends 23:59 tomorrow."},
+ {d:"2026-12-10",all:1,t:"Chiang Mai locks today",k:"warn",x:"After 23:59 Chiang Mai time the booking is non-refundable. Tightest hotel deadline on the trip."},
+ {d:"2026-12-15",s:"10:00",ist:1,t:"Pre-register the wristbands",k:"crit",x:"Both of you. Thirty seconds each, and no reminder comes from the organisers.\n\nSame sitting: check the name on each pass matches the photo ID you'll carry. One change allowed, only now. Your tickets read JAISHANKAR RAJAGOPALAN."},
+ {d:"2026-12-16",all:1,t:"Bangkok arrival night locks",k:"",x:"Last day to change the 24–25 Dec night."},
+ {d:"2026-12-20",all:1,t:"Festival week locks",k:"warn",x:"Last day any Bangkok accommodation decision can change."},
+ {d:"2026-12-21",s:"10:00",ist:1,t:"File the TDAC — both of you",k:"crit",x:"Opens today, 72 hours before arrival. Free.\n\nONLY tdac.immigration.go.th — type it by hand. Cloned sites charge $10–90 for a free form and harvest passport data. Screenshot the QR.\n\nSend Felix the link and this warning."},
+ {d:"2026-12-23",s:"21:30",ist:1,t:"Leave for the airport",k:"warn",x:"TG326 departs 01:10, so tonight is the night that goes. Airport by about 23:00.\n\nPassport, printed eOCI card, TDAC QR."},
+
+ {d:"2026-12-24",s:"01:10",ist:1,t:"TG326 — Bengaluru to Bangkok",k:"",x:"Seat 32A. Lands 06:25 Bangkok.",w:"BLR Terminal 2"},
+ {d:"2026-12-24",s:"08:00",t:"Bag drop, then breakfast out",k:"",x:"No early check-in — room isn't ready until 14:00. Storage is confirmed, reception is 24-hour.\n\nPull a clean shirt out BEFORE the bags go in. The onsen lends a yukata, not something to wear to dinner.\n\nSIM at the airport or any 7-Eleven — passport needed.",w:"Kingston Suites"},
+ {d:"2026-12-24",s:"10:00",t:"Yunomori — onsen, steam, massage",k:"hot",x:"Onsen baths, sauna and steam room, plus the 90-minute massage. Back on Sukhumvit by about two.",w:"Yunomori"},
+ {d:"2026-12-24",s:"13:10",t:"Felix lands — GA866",k:"",x:"Allow an hour for immigration and bags. Meet at the hotel around 15:00, not at arrivals.",w:"Suvarnabhumi"},
+ {d:"2026-12-24",s:"15:00",t:"Check in",k:"",x:"Superior King, breakfast included.",w:"Kingston Suites"},
+ {d:"2026-12-24",s:"20:00",t:"Christmas Eve dinner",k:"hot",x:"Table for two, à la carte. Deposit already paid — it comes off the bill tonight.\n\nTen minutes on foot, so leave by 19:45. Last orders 22:00; the table is held 30 minutes.",w:"Enoteca"},
+
+ {d:"2026-12-25",s:"08:45",t:"Leave for Don Mueang",k:"warn",x:"SL508 at 11:05. DON MUEANG, not Suvarnabhumi.\n\nSuitcases stay at Kingston Suites — neither Chiang Mai flight carries a checked bag. Tumi sling only, 7 kg.",w:"Don Mueang"},
+ {d:"2026-12-25",s:"11:05",t:"SL508 to Chiang Mai",k:"",x:"Lands 12:25."},
+ {d:"2026-12-25",s:"14:00",t:"Check in at Le Bis",k:"",x:"Felix is the lead guest and the only name on the voucher — he checks in. Voucher 18536750519.\n\nPool afternoon, then the Night Bazaar and Ram Bar, both on the doorstep. 15°C after dark.",w:"Le Bis"},
+ {d:"2026-12-26",s:"18:00",t:"Wualai Walking Street",k:"",x:"Saturdays only, so tonight is the one chance. About twenty minutes on foot.\n\nOrion or 6ixcret on Gay Soi 6 after. The daytime today is deliberately open.",w:"Wualai Road"},
+ {d:"2026-12-27",s:"09:00",t:"Doi Suthep, then Nimman",k:"",x:"Temple at altitude in the morning, coffee and design shops after. Massage, early dinner — the last calm evening."},
+ {d:"2026-12-28",s:"13:30",t:"Grab to the airport",k:"",x:"FD3422 at 15:00, back into Don Mueang 16:10. Check out by noon and leave the bags at the desk.\n\nNo wristband desk is open today — nothing to collect in advance."},
+ {d:"2026-12-28",s:"17:30",t:"Back at Kingston Suites",k:"",x:"Collect the suitcases. Early night — the festival opens at 15:00 tomorrow and runs nine hours.",w:"Kingston Suites"},
+
+ {d:"2026-12-29",s:"15:00",u:"21:00",t:"Collect wristbands",k:"crit",x:"Window is 15:00–21:00 today. THE DESK IS AT SIAM PARAGON even though the party is on the river — build in the detour.\n\nBring the QR from pre-registration and photo ID. The names must match.\n\nNothing could be collected before today.",w:"Siam Paragon 4F"},
+ {d:"2026-12-29",s:"15:30",u:"23:59",t:"Jock Ball",k:"hot",dress:"White swimwear",x:"Runs 15:00 to midnight. Out on the river — taxi, not the train.\n\nNine hours, much of it in daylight. Sunscreen, cap, pace it.",w:"The River Club",check:"jock"},
+ {d:"2026-12-30",s:"11:00",u:"18:00",t:"Welcome Center open",k:"",x:"11:00–18:00 today and only today. The organiser recommends it over the venue desk.",w:"Siam Discovery 4F"},
+ {d:"2026-12-30",s:"19:30",t:"AGM",k:"hot",dress:"Glow wild",x:"Doors 19:30, be in before 21:00.\n\nOutfit: CellBlock 13 harness-and-jock set plus UV paint on chest, arms and face. The red trim is a true red and goes dark under blacklight — the paint does all the glowing.",w:"Paragon Hall",check:"night"},
+ {d:"2026-12-31",s:"19:30",t:"New Year's Eve",k:"hot",dress:"Animal instinct",x:"Doors 19:30, aim to be in by 21:00. Hard limit is midnight.\n\nOutfit: sheer leopard shirt worn open, black leather bulldog harness OVER it, black shorts.\n\nLeave early — road closures and crowds around Siam Paragon. BTS and MRT run to about 02:00.",w:"Paragon Hall",check:"night"},
+ {d:"2027-01-01",s:"19:30",t:"Military Ball",k:"hot",dress:"Jungle warrior",x:"Doors 19:30.\n\nOutfit: bulldog harness on bare skin, black leather jock, olive camo shorts over for the taxi and off at the venue.\n\nThe day itself is deliberately empty.",w:"Paragon Hall",check:"night"},
+ {d:"2027-01-02",s:"11:00",t:"File the India e-Arrival Card",k:"warn",x:"Free, within 72 hours of arrival. You land Bengaluru 00:05 on the 5th, so today is the earliest.\n\nOCI on a foreign passport is NOT exempt. Skip it and it's secondary inspection at half past midnight.\n\nindianvisaonline.gov.in/earrival"},
+ {d:"2027-01-02",s:"19:30",t:"The Main Event",k:"hot",dress:"80% white minimum",x:"Doors 19:30, aim to be in by 21:00.\n\nOutfit: white crochet shirt, white ribbed shorts, NO harness. The 80% rule is the organiser's own, and a black harness is what would fail at the door.",w:"Paragon Hall",check:"night"},
+ {d:"2027-01-03",all:1,t:"Free day",k:"",x:"Skipping the closing party, which turns the end into two clear days. Massage, long lunch, the river at sunset.\n\nGood slot for a haircut or nails."},
+ {d:"2027-01-04",s:"17:00",t:"Check out, then the airport",k:"warn",x:"Felix on SQ719 at 21:10, you on TG325 at 21:50. Out together, part at the gates.\n\nLands Bengaluru 00:05 on the 5th. FTI-TTP is approved — use the e-gates.\n\nCarry the printed eOCI; Thai checks India entry documents at check-in.",w:"Suvarnabhumi"}
+];
+
+const CHECKS={
+  jock:["Wristband on","Passport","100 baht note, cash","Mini sling (not the Tumi)","White speedo","Sunscreen + cap","Phone charged"],
+  night:["Wristband on","Passport — ID is checked every night","100 baht note, cash","Mini sling, under 10 inches","Outfit to the dress code","Eaten — no re-entry once you're in","Phone charged"]
+};
+
+const PLACES=[
+ {n:"Kingston Suites Bangkok",a:"39/3-7 Sukhumvit 15, Klong Toey Nua, Wattana, Bangkok 10110",tel:"+6621208288",
+  x:"Superior King, breakfast included. 24-hour reception. No pool, no gym.\nFree tuk-tuk shuttle 08:00–22:00 to BTS Nana and Asoke, MRT Sukhumvit and Terminal 21 — covers the way out to the parties, never the way home."},
+ {n:"Enoteca Bangkok",a:"Soi Sukhumvit 27, Khlong Toei Nuea, Watthana, Bangkok 10110",tel:"+6622584386",
+  x:"24 Dec, 20:00, two, à la carte. Confirmation EnoteNBYHUYJ. THB 2,000 deposit paid — comes off the bill.\nTen minutes on foot from the hotel. Last orders 22:00."},
+ {n:"Yunomori Onsen & Spa",a:"120/5 Soi Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110",
+  x:"Opens 10:00. Onsen, sauna, steam room, plus a 90-minute massage, about $50.\nReservation required — book direct, not a resale voucher."},
+ {n:"Paragon Hall",a:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok 10330",
+  x:"Four night parties: 30 Dec, 31 Dec, 1 Jan, 2 Jan. Doors 19:30.\nAsok → Siam, three stops, no change. The hotel shuttle reaches Asoke free until 22:00."},
+ {n:"Wristband desk — Bright Space Zone",a:"4th floor, Siam Paragon, near the box office",
+  x:"15:00–21:00 on 29 Dec for Jock Ball. 19:30–midnight on night-party evenings.\nNothing collectable before the 29th."},
+ {n:"Welcome Center",a:"4th floor, Siam Discovery, opposite Virgin Fitness",
+  x:"30 December ONLY, 11:00–18:00. The organiser's recommended collection point — faster entry than the venue desk."},
+ {n:"The River Club",a:"On the Chao Phraya",
+  x:"Jock Ball, 29 Dec, 15:00 to midnight. White swimwear.\n35–45 minutes from Sukhumvit via Saphan Taksin, or a taxi. Budget a taxi rather than the train."},
+ {n:"Le Bis Hotel, Chiang Mai",a:"166/26 Chang Khlan Road, Chang Khlan, Muang, Chiang Mai 50100",tel:"+66927757895",
+  x:"25–28 Dec. Breakfast 06:30–10:00. Outdoor pool, free luggage storage.\nVoucher 18536750519 — quote it at the desk. Felix is the only name on it, so he checks in.\nNight Bazaar block; Gay Soi 6 is a few minutes."}
+];
+
+const RULES=[
+ ["crit","No re-entry","Not permitted at any night party. Leave and the night is over — eat before, or inside."],
+ ["crit","ID every night","Government photo ID showing date of birth. Minimum age 20. Carry your passport."],
+ ["crit","Names must match","The name on your wristband pre-registration has to match that ID. Changeable once, only at pre-registration."],
+ ["warn","Entry cut-off","No entry after midnight on night parties. The 22:00 cut-off is for single-night tickets, not your all-nights pass — but 21:00 is still the sensible target."],
+ ["warn","Bag check","100 baht, cash only, every event. Bags searched, capped at 10 × 10 inches. No lockers, no changing areas."],
+ ["","Cashless inside","The wristband is your wallet. Topping up by card has a 500 baht minimum, so load once or carry cash."],
+ ["","80% white","Only the Main Event on 2 January has a hard rule on the outfit."],
+ ["","Getting home","The hotel shuttle stops at 22:00. BTS and MRT run to about 02:00. Grab surges badly on NYE — walk 20 minutes clear of the venue before opening the app."],
+ ["","Money","Felix paid both hotels: you owe him $294 for Bangkok and $70 for Chiang Mai, less the $61 dinner deposit you paid. Settle after the December charges."],
+ ["","No arrival fee","The proposed Thai tourist fee is still unapproved. Any site asking you to pay one before this trip is a scam, as is any site charging for the TDAC."]
+];
+
+/* ---------- derive ---------- */
+EV.forEach(e=>{
+  e.at = e.all ? ms(e.d+"T00:00:00", BKK) : ms(e.d+"T"+e.s+":00", e.ist?IST:BKK);
+  if(e.u) e.until = ms(e.d+"T"+e.u+":00", e.ist?IST:BKK);
+});
+EV.sort((a,b)=>a.at-b.at);
+const TRIP_START=ms("2026-12-24T00:00:00",BKK), TRIP_END=ms("2027-01-05T00:00:00",BKK);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+let store={};
+try{store=JSON.parse(localStorage.getItem("bkk-checks")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("bkk-checks",JSON.stringify(store))}catch(e){}}
+
+/* ---------- views ---------- */
+function renderHeader(){
+  const n=now(), today=dayKey(TZ,new Date(n));
+  $("clock").textContent=fmtBkk(new Date(n))+" Bangkok";
+  const dleft=daysBetween(today,"2026-12-24");
+  if(n<TRIP_START) $("hdr").textContent=dleft+(dleft===1?" day to go":" days to go");
+  else if(n<TRIP_END) $("hdr").textContent="Day "+(daysBetween("2026-12-24",today)+1)+" in Thailand";
+  else $("hdr").textContent="Bangkok 2026";
+}
+
+function card(e,opts){
+  const o=opts||{};
+  const t=e.all?"All day":fmtBkk(new Date(e.at))+(e.ist?" IST":"");
+  let h='<div class="card '+(e.k||"")+'">';
+  h+='<div class="when">'+esc(o.lead||t)+'</div>';
+  h+='<h3>'+esc(e.t)+'</h3>';
+  if(e.dress) h+='<span class="pill '+(e.k==="hot"?"":"")+'">'+esc(e.dress)+'</span>';
+  if(e.x) h+='<div class="detail">'+esc(e.x)+'</div>';
+  if(e.w) h+='<div class="where muted">◈ '+esc(e.w)+'</div>';
+  if(e.check) h+=checklist(e);
+  h+='</div>';
+  return h;
+}
+function checklist(e){
+  const key=e.d+"|"+e.check, items=CHECKS[e.check]||[];
+  const st=store[key]||{};
+  return '<ul class="check" data-key="'+esc(key)+'">'+items.map((it,i)=>
+    '<li class="'+(st[i]?"done":"")+'" data-i="'+i+'"><span class="bx">✓</span><span>'+esc(it)+'</span></li>').join("")+'</ul>';
+}
+
+function renderNow(){
+  const n=now();
+  const todayKey=dayKey(TZ,new Date(n));
+  const past=EV.filter(e=>e.at<=n), future=EV.filter(e=>e.at>n);
+  const startedToday=past.filter(e=>dayKey(TZ,new Date(e.at))===todayKey);
+  // A window that is still open always stays on screen — that is the whole point of
+  // the app at 16:30 on the 29th, when the wristband desk closes at 21:00.
+  const openNow=startedToday.filter(e=>e.until && n<e.until);
+  const latest=startedToday[startedToday.length-1];
+  const live=openNow.slice();
+  if(latest && live.indexOf(latest)===-1 && (!latest.until || n<latest.until)) live.push(latest);
+  const next=future[0];
+  let h="";
+
+  if(n>=TRIP_END){
+    h+='<div class="card"><div class="when">Home</div><h3>Trip ended 4 January</h3><div class="detail">Settle up with Felix, and check the MileagePlus miles posted.</div></div>';
+  }
+
+  if(live.length){
+    h+='<h2>Happening now</h2>';
+    live.sort((a,b)=>(a.until||Infinity)-(b.until||Infinity));
+    live.forEach(e=>{
+      const lead = e.until
+        ? "Open until "+fmtBkk(new Date(e.until))
+        : "Started "+fmtBkk(new Date(e.at));
+      h+=card(e,{lead:lead});
+    });
+  }
+  if(next){
+    const mins=Math.round((next.at-n)/6e4);
+    let lead;
+    if(mins<60) lead="In "+mins+" min";
+    else if(mins<60*20) lead="In "+Math.round(mins/60)+" h";
+    else {
+      const d=daysBetween(todayKey, dayKey(TZ,new Date(next.at)));
+      lead=d===1?"Tomorrow":"In "+d+" days";
+    }
+    h+='<h2>'+(live.length?"Then":"Next")+'</h2>'+card(next,{lead:lead+" · "+(next.all?"all day":fmtBkk(new Date(next.at)))});
+  }
+  const rest=future.slice(1,4);
+  if(rest.length){
+    h+='<h2>After that</h2>';
+    rest.forEach(e=>{
+      const d=daysBetween(todayKey, dayKey(TZ,new Date(e.at)));
+      h+='<div class="card"><div class="when">'+(d===0?"Later today":d===1?"Tomorrow":"In "+d+" days")+
+         ' · '+(e.all?"all day":fmtBkk(new Date(e.at)))+'</div><h3>'+esc(e.t)+'</h3>'+
+         (e.w?'<div class="where muted">◈ '+esc(e.w)+'</div>':'')+'</div>';
+    });
+  }
+  if(!h) h='<div class="card"><h3>Nothing scheduled</h3></div>';
+  $("v-now").innerHTML=h;
+}
+
+function renderDays(){
+  const todayKey=dayKey(TZ,new Date(now()));
+  const by={};
+  EV.forEach(e=>{(by[e.d]=by[e.d]||[]).push(e)});
+  const keys=Object.keys(by).sort();
+  let h='<h2>Every day</h2>';
+  keys.forEach(k=>{
+    const dt=new Date(Date.parse(k+"T12:00:00Z"));
+    const lbl=dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+    const isToday=k===todayKey;
+    const open=isToday||k>=todayKey;
+    h+='<div class="day'+(isToday?" today":"")+'"><div class="dh" data-d="'+k+'">'+
+       '<span class="dt">'+esc(lbl)+(isToday?" · today":"")+'</span>'+
+       '<span class="dd">'+by[k].length+'</span></div>'+
+       '<div class="body" '+(open?"":"hidden")+' id="d-'+k+'">'+
+       by[k].map(e=>'<div><b>'+(e.all?"—":fmtBkk(new Date(e.at)))+'</b>'+esc(e.t)+
+         (e.dress?' <span class="muted">· '+esc(e.dress)+'</span>':'')+'</div>').join("")+
+       '</div></div>';
+  });
+  $("v-days").innerHTML=h;
+}
+
+function renderPlaces(){
+  let h='<h2>Where things are</h2>';
+  PLACES.forEach(p=>{
+    h+='<div class="venue"><div class="vn">'+esc(p.n)+'</div><div class="va">'+esc(p.a)+'</div>'+
+       '<div class="detail">'+esc(p.x)+'</div><div class="vt">';
+    if(p.tel) h+='<a class="btn" href="tel:'+esc(p.tel)+'">Call</a>';
+    h+='<button class="btn" data-copy="'+esc(p.a)+'">Copy address</button>';
+    h+='</div></div>';
+  });
+  h+='<div class="card" style="margin-top:14px"><div class="when">Not yet in here</div><h3>Addresses in Thai script</h3>'+
+     '<div class="detail">Worth adding before you fly — a Latin-script address is often no use in a Bangkok taxi. '+
+     'They need checking against each venue rather than guessed at, so they are deliberately absent for now.</div></div>';
+  $("v-places").innerHTML=h;
+}
+
+function renderRules(){
+  let h='<h2>The rules that bite</h2>';
+  RULES.forEach(r=>{
+    h+='<div class="card '+(r[0]||"")+'"><h3>'+esc(r[1])+'</h3><div class="detail">'+esc(r[2])+'</div></div>';
+  });
+  $("v-rules").innerHTML=h;
+}
+
+function renderFoot(){
+  $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
+    "Times are Bangkok unless marked IST. Built from the trip plan, 4 December 2026.";
+}
+
+function renderAll(){renderHeader();renderNow();renderDays();renderPlaces();renderRules();renderFoot()}
+
+/* ---------- interaction ---------- */
+document.querySelectorAll("nav button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+    ["now","days","places","rules"].forEach(v=>{$("v-"+v).hidden = v!==b.dataset.v});
+    window.scrollTo(0,0);
+  });
+});
+document.addEventListener("click",ev=>{
+  const li=ev.target.closest("ul.check li");
+  if(li){
+    const ul=li.closest("ul.check"), key=ul.dataset.key, i=li.dataset.i;
+    store[key]=store[key]||{}; store[key][i]=!store[key][i]; save();
+    li.classList.toggle("done",!!store[key][i]);
+    return;
+  }
+  const cp=ev.target.closest("[data-copy]");
+  if(cp){
+    const txt=cp.dataset.copy;
+    const done=()=>{const o=cp.textContent;cp.textContent="Copied";setTimeout(()=>cp.textContent=o,1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,()=>{window.getSelection().selectAllChildren(cp.closest(".venue").querySelector(".va"))});
+    } else {
+      window.getSelection().selectAllChildren(cp.closest(".venue").querySelector(".va"));
+    }
+  }
+  const dh=ev.target.closest(".dh");
+  if(dh){const b=$("d-"+dh.dataset.d); if(b) b.hidden=!b.hidden}
+});
+
+renderAll();
+setInterval(()=>{renderHeader();renderNow()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderAll()});
+
+// Absolute paths throughout: the site runs cleanUrls with trailingSlash:false, so the
+// document is served at /bkk (no slash) and relative URLs would resolve against the root.
+// The scope is "/bkk" rather than "/bkk/" for the same reason — a /bkk/ scope would not
+// cover a document at /bkk, so the page would never be controlled and offline would never
+// work. That needs Service-Worker-Allowed: /bkk on sw.js; see DEPLOY.md.
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("/bkk/sw.js",{scope:"/bkk"}).catch(()=>{}));
+}
+window.__BKK__={EV:EV,parts:parts,dayKey:dayKey,render:renderAll};
+})();
+</script>
+</body>
+</html>
