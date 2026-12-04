@@ -12,7 +12,7 @@
         "/bkk", which needs Service-Worker-Allowed: /bkk on this file. See DEPLOY.md.
 
    Bump CACHE whenever the app files change — old caches are deleted on activate. */
-const CACHE = "bkk-2026-12-04-5";
+const CACHE = "bkk-2026-12-04-6";
 const HOME = "/bkk";
 
 const SHELL = [

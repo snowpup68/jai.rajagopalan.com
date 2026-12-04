@@ -91,6 +91,7 @@ nav button .ic{font-size:17px;line-height:1}
 nav button[aria-selected="true"]{color:var(--orchid)}
 [hidden]{display:none!important}
 footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer .build{margin-top:8px;font-size:11px;letter-spacing:.04em;opacity:.65}
 </style>
 </head>
 <body>
@@ -398,9 +399,15 @@ function renderRules(){
   $("v-rules").innerHTML=h;
 }
 
+/* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
+   phone can be read at a glance — otherwise the only way to tell whether an update landed
+   is to spot a visual difference, which is no way to check anything. */
+const BUILD="bkk-2026-12-04-6";
+
 function renderFoot(){
   $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
-    "Times are Bangkok unless marked IST. Built from the trip plan, 4 December 2026.";
+    "Times are Bangkok unless marked IST. Built from the trip plan, 4 December 2026."+
+    '<div class="build mono">'+esc(BUILD)+'</div>';
 }
 
 function renderAll(){renderHeader();renderNow();renderDays();renderPlaces();renderRules();renderFoot()}
