@@ -379,11 +379,20 @@ function renderPlaces(){
   });
   h+='<div class="card crit" style="margin-top:14px"><div class="when">Do this before you fly</div>'+
      '<h3>Download the offline maps</h3>'+
-     '<div class="detail">These links open your Maps app. The app itself works with no signal, but the map it '+
-     'opens does not — unless you have downloaded the area first.\n'+
-     'Google Maps → your profile picture → Offline maps → Select your own map. Do Bangkok and Chiang Mai '+
-     'separately. A few hundred MB each, and it has to happen on wifi before you leave.\n'+
-     'The Thai line under each place is the fallback that needs nothing at all: hand the phone to the driver.</div></div>';
+     '<div class="detail">These links open your Maps app. This app works with no signal; the map it opens does '+
+     'not, unless the area is already downloaded.\n'+
+     'Google Maps → your profile picture → Offline maps → Select your own map → drag and pinch to frame the '+
+     'area → Download. Do Bangkok and Chiang Mai separately.\n'+
+     'While you are in there: Offline maps → Settings → turn on Auto-update offline maps. Downloads expire, '+
+     'and Maps only auto-renews them on wifi once they are within 15 days of expiring.</div></div>';
+  h+='<div class="card warn" style="margin-top:12px"><div class="when">What offline maps will not do</div>'+
+     '<h3>Driving directions only</h3>'+
+     '<div class="detail">Google\'s own wording: when you are offline, transit, cycling and walking directions '+
+     'are unavailable. Driving works, with no traffic and no alternate routes, and only if the whole route sits '+
+     'inside the downloaded area.\n'+
+     'So with no signal the Directions button is reliable only for the taxi journeys. For the BTS to Paragon, '+
+     'or the walk to Enoteca, use Map to see where you are going — or hand the driver the Thai line, which '+
+     'needs nothing at all.</div></div>';
   h+='<div class="card" style="margin-top:12px"><div class="when">Why there is no map on this screen</div>'+
      '<h3>Links, not an embedded map</h3>'+
      '<div class="detail">An embedded map needs a live connection, so it would show nothing in a taxi at 2am — '+
@@ -402,7 +411,7 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-04-6";
+const BUILD="bkk-2026-12-04-7";
 
 function renderFoot(){
   $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
