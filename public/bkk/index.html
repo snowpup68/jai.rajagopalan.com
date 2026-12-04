@@ -81,6 +81,7 @@ ul.check li.done{color:var(--muted);text-decoration:line-through;text-decoration
 .venue .va{font-size:14px;color:var(--muted);margin-top:3px}
 .venue .vth{font-size:16px;line-height:1.45;margin-top:5px;color:var(--ink);
   font-family:"Thonburi","Noto Sans Thai","Leelawadee UI",var(--body)}
+.venue .vc{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
 .venue .vt{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-block;font:600 13px var(--body);padding:7px 12px;border-radius:9px;background:var(--surface-2);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
 .btn.pri{background:var(--orchid-soft);border-color:var(--orchid);color:var(--ink)}
@@ -190,35 +191,35 @@ const CHECKS={
    dm = travel mode for the directions link. */
 const PLACES=[
  {n:"Kingston Suites Bangkok",a:"39/3-7 Sukhumvit 15, Klong Toey Nua, Wattana, Bangkok 10110",tel:"+6621208288",
-  q:"Kingston Suites Bangkok, 39/3-7 Sukhumvit 15, Bangkok",dm:"driving",
+  q:"Kingston Suites Bangkok, 39/3-7 Sukhumvit 15, Bangkok",c:"13.7412827,100.5585223",dm:"driving",
   th:"ซอยสุขุมวิท 15 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ",
   x:"Superior King, breakfast included. 24-hour reception. No pool, no gym.\nFree tuk-tuk shuttle 08:00–22:00 to BTS Nana and Asoke, MRT Sukhumvit and Terminal 21 — covers the way out to the parties, never the way home."},
  {n:"Enoteca Bangkok",a:"Soi Sukhumvit 27, Khlong Toei Nuea, Watthana, Bangkok 10110",tel:"+6622584386",
-  q:"Enoteca Bangkok, Soi Sukhumvit 27, Bangkok",dm:"walking",
+  q:"Enoteca Bangkok, Soi Sukhumvit 27, Bangkok",c:"13.7369438,100.5656336",dm:"walking",
   th:"ซอยสุขุมวิท 27 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ",
   x:"24 Dec, 20:00, two, à la carte. Confirmation EnoteNBYHUYJ. THB 2,000 deposit paid — comes off the bill.\nTen minutes on foot from the hotel. Last orders 22:00."},
  {n:"Yunomori Onsen & Spa",a:"120/5 Soi Sukhumvit 26, Khlong Tan, Khlong Toei, Bangkok 10110",
-  q:"Yunomori Onsen and Spa Sukhumvit 26, Bangkok",dm:"driving",
+  q:"Yunomori Onsen and Spa Sukhumvit 26, Bangkok",c:"13.7196417,100.5667472",dm:"driving",
   th:"ซอยสุขุมวิท 26 แขวงคลองตัน เขตคลองเตย กรุงเทพฯ",
   x:"Opens 10:00. Onsen, sauna, steam room, plus a 90-minute massage, about $50.\nReservation required — book direct, not a resale voucher.\nSukhumvit 26 branch — Yunomori has others, so check the soi before you get in."},
  {n:"Paragon Hall",a:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok 10330",
-  q:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok",dm:"transit",
+  q:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok",c:"13.7461302,100.5347792",dm:"transit",
   th:"สยามพารากอน ถนนพระรามที่ 1 เขตปทุมวัน กรุงเทพฯ",
   x:"Four night parties: 30 Dec, 31 Dec, 1 Jan, 2 Jan. Doors 19:30.\nAsok → Siam, three stops, no change. The hotel shuttle reaches Asoke free until 22:00.\nParagon Hall is on the 5th floor; the mall entrance is straight in front of Siam BTS."},
  {n:"Wristband desk — Bright Space Zone",a:"4th floor, Siam Paragon, near the box office",
-  q:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok",dm:"transit",
+  q:"Siam Paragon, 991 Rama I Rd, Pathum Wan, Bangkok",c:"13.7461302,100.5347792",dm:"transit",
   th:"สยามพารากอน ชั้น 4 ถนนพระรามที่ 1 เขตปทุมวัน กรุงเทพฯ",
   x:"15:00–21:00 on 29 Dec for Jock Ball. 19:30–midnight on night-party evenings.\nNothing collectable before the 29th.\nSame building as the night parties — the pin is the mall, then 4th floor."},
  {n:"Welcome Center",a:"4th floor, Siam Discovery, opposite Virgin Fitness",
-  q:"Siam Discovery, Rama I Rd, Pathum Wan, Bangkok",dm:"transit",
+  q:"Siam Discovery, Rama I Rd, Pathum Wan, Bangkok",c:"13.7468291,100.5313447",dm:"transit",
   th:"สยามดิสคัฟเวอรี่ ชั้น 4 ถนนพระรามที่ 1 เขตปทุมวัน กรุงเทพฯ",
   x:"30 December ONLY, 11:00–18:00. The organiser's recommended collection point — faster entry than the venue desk.\nSiam Discovery, not Siam Paragon — one BTS stop apart, joined by the skywalk."},
  {n:"The River Club",a:"694 Charoen Krung Soi 80, Bang Kho Laem, Bangkok 10120",
-  q:"The River Club, 694 Charoen Krung Soi 80, Bang Kho Laem, Bangkok",dm:"driving",
+  q:"The River Club, 694 Charoen Krung Soi 80, Bang Kho Laem, Bangkok",c:"13.7000306,100.4954912",dm:"driving",
   th:"ซอยเจริญกรุง 80 เขตบางคอแหลม กรุงเทพฯ 10120",
   x:"Jock Ball, 29 Dec, 15:00 to midnight. White swimwear.\nTaxi, not the train — it's well south of Saphan Taksin. Show the driver the Thai line below.\n⚠ This address comes from event listings, not from the venue or the organiser. Worth confirming when you collect the wristbands that afternoon."},
  {n:"Le Bis Hotel, Chiang Mai",a:"166/26 Chang Khlan Road, Chang Khlan, Muang, Chiang Mai 50100",tel:"+66927757895",
-  q:"Le Bis Hotel, 166/26 Chang Khlan Road, Chiang Mai",dm:"driving",
+  q:"Le Bis Hotel, 166/26 Chang Khlan Road, Chiang Mai",c:"18.7762668,98.998427",dm:"driving",
   th:"ถนนช้างคลาน ตำบลช้างคลาน อำเภอเมือง เชียงใหม่ (ใกล้ไนท์บาซาร์)",
   x:"25–28 Dec. Breakfast 06:30–10:00. Outdoor pool, free luggage storage.\nVoucher 18536750519 — quote it at the desk. Felix is the only name on it, so he checks in.\nNight Bazaar block; Gay Soi 6 is a few minutes."}
 ];
@@ -360,21 +361,41 @@ function renderDays(){
    on both phones: it opens the Maps app where installed and the web map otherwise.
    Nothing is embedded — an embedded map would be a grey box with no signal, which is
    precisely when this tab matters. */
-const mapPin=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.q||(p.n+", "+p.a));
-const mapDir=p=>"https://www.google.com/maps/dir/?api=1&destination="+
-  encodeURIComponent(p.q||(p.n+", "+p.a))+"&travelmode="+(p.dm||"driving");
+/* 🔴 All four of these were established by testing on the phone in aeroplane mode, not
+   assumed. Do not "simplify" them back.
+
+     - A COORDINATE works offline; a place name does not. Resolving text into a place is
+       a server call, so a name gives "No network connection".
+     - The comgooglemaps:// scheme works offline. It hands the coordinate to the installed
+       app, which drops it on the downloaded map.
+     - The https://google.com/maps/...?api=1 web links DO NOT work offline, even with a
+       coordinate: that endpoint performs a server-side search. This is the trap — the
+       link looks right and fails only when you need it.
+     - Pasting a coordinate into Maps' own search box works offline. That is what the
+       Copy pin button is for, and it is the fallback if the app is not installed. */
+const mapPin=p=>"comgooglemaps://?q="+encodeURIComponent(p.c)+
+  "&center="+encodeURIComponent(p.c)+"&zoom=16";
+const mapDir=p=>"comgooglemaps://?daddr="+encodeURIComponent(p.c)+
+  "&directionsmode="+(p.dm||"driving");
+/* Web equivalents, used only as a fallback when the app does not take the tap — which
+   means Google Maps is not installed, in which case there is a network or nothing. */
+const mapPinWeb=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.c||p.q);
+const mapDirWeb=p=>"https://www.google.com/maps/dir/?api=1&destination="+
+  encodeURIComponent(p.c||p.q)+"&travelmode="+(p.dm||"driving");
 
 function renderPlaces(){
   let h='<h2>Where things are</h2>';
   PLACES.forEach(p=>{
     h+='<div class="venue"><div class="vn">'+esc(p.n)+'</div><div class="va">'+esc(p.a)+'</div>';
     if(p.th) h+='<div class="vth" lang="th">'+esc(p.th)+'</div>';
+    if(p.c) h+='<div class="vc mono">'+esc(p.c)+'</div>';
     h+='<div class="detail">'+esc(p.x)+'</div><div class="vt">'+
-       '<a class="btn pri" href="'+mapPin(p)+'" target="_blank" rel="noopener">Map</a>'+
-       '<a class="btn" href="'+mapDir(p)+'" target="_blank" rel="noopener">Directions</a>';
+       '<a class="btn pri appmap" href="'+mapPin(p)+'" data-web="'+esc(mapPinWeb(p))+'">Map</a>'+
+       '<a class="btn appmap" href="'+mapDir(p)+'" data-web="'+esc(mapDirWeb(p))+'">Directions</a>';
     if(p.tel) h+='<a class="btn" href="tel:'+esc(p.tel)+'">Call</a>';
     h+='<button class="btn" data-copy="'+esc(p.a)+'">Copy address</button>';
     if(p.th) h+='<button class="btn" data-copy="'+esc(p.th)+'" data-sel=".vth">Copy Thai</button>';
+    if(p.c) h+='<button class="btn" data-copy="'+esc(p.c)+'" data-sel=".vc">Copy pin</button>';
     h+='</div></div>';
   });
   h+='<div class="card crit" style="margin-top:14px"><div class="when">Do this before you fly</div>'+
@@ -385,18 +406,22 @@ function renderPlaces(){
      'area → Download. Do Bangkok and Chiang Mai separately.\n'+
      'While you are in there: Offline maps → Settings → turn on Auto-update offline maps. Downloads expire, '+
      'and Maps only auto-renews them on wifi once they are within 15 days of expiring.</div></div>';
-  h+='<div class="card warn" style="margin-top:12px"><div class="when">What offline maps will not do</div>'+
-     '<h3>Driving directions only</h3>'+
-     '<div class="detail">Google\'s own wording: when you are offline, transit, cycling and walking directions '+
-     'are unavailable. Driving works, with no traffic and no alternate routes, and only if the whole route sits '+
-     'inside the downloaded area.\n'+
-     'So with no signal the Directions button is reliable only for the taxi journeys. For the BTS to Paragon, '+
-     'or the walk to Enoteca, use Map to see where you are going — or hand the driver the Thai line, which '+
-     'needs nothing at all.</div></div>';
+  h+='<div class="card warn" style="margin-top:12px"><div class="when">Tested in aeroplane mode, 4 Dec</div>'+
+     '<h3>What actually works with no signal</h3>'+
+     '<div class="detail">Map and Directions open the Google Maps app directly with a coordinate. Both work '+
+     'offline — checked on the phone, not assumed.\n'+
+     'Copy pin is the backstop. Paste it into Maps\' own search box and the pin drops, no connection needed. '+
+     'That is also the route if you are ever on a phone without the Maps app.\n'+
+     'Directions offline is DRIVING ONLY — Google\'s wording is that transit, cycling and walking directions '+
+     'are unavailable offline. No traffic, no alternate routes, and the whole route must sit inside the '+
+     'downloaded area. For the BTS to Paragon or the walk to Enoteca, use Map and your eyes.\n'+
+     'The Thai line needs nothing at all. Hand the phone to the driver.</div></div>';
   h+='<div class="card" style="margin-top:12px"><div class="when">Why there is no map on this screen</div>'+
      '<h3>Links, not an embedded map</h3>'+
      '<div class="detail">An embedded map needs a live connection, so it would show nothing in a taxi at 2am — '+
-     'the one moment this tab has to work. Links hand off to Maps, which has your downloaded area.</div></div>';
+     'the one moment this tab has to work. The buttons hand off to Maps instead, which has your downloaded area.\n'+
+     'For the same reason these are app links, not google.com links. A web link to Maps does a server-side '+
+     'search and fails offline even when you give it a coordinate.</div></div>';
   $("v-places").innerHTML=h;
 }
 
@@ -411,7 +436,7 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-04-7";
+const BUILD="bkk-2026-12-04-9";
 
 function renderFoot(){
   $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
@@ -437,6 +462,15 @@ document.addEventListener("click",ev=>{
     li.classList.toggle("done",!!store[key][i]);
     return;
   }
+  // If the Google Maps app takes the tap, this page is backgrounded and document.hidden
+  // goes true — so the fallback never fires. If it is still visible a second later, the
+  // scheme went nowhere (app not installed) and the web link is the only option left.
+  const am=ev.target.closest(".appmap");
+  if(am){
+    const web=am.dataset.web;
+    setTimeout(()=>{if(!document.hidden&&web) location.href=web},1000);
+  }
+
   const cp=ev.target.closest("[data-copy]");
   if(cp){
     const txt=cp.dataset.copy;
