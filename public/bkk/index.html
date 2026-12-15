@@ -143,7 +143,7 @@ function daysBetween(aKey,bKey){return Math.round((Date.parse(bKey+"T00:00:00Z")
 const EV=[
  {d:"2026-12-09",all:1,t:"Chiang Mai card charged",k:"",x:"Le Bis takes payment today. Free cancellation ends 23:59 tomorrow."},
  {d:"2026-12-10",all:1,t:"Chiang Mai locks today",k:"warn",x:"After 23:59 Chiang Mai time the booking is non-refundable. Tightest hotel deadline on the trip."},
- {d:"2026-12-15",s:"10:00",ist:1,t:"Pre-register the wristbands",k:"crit",x:"Both of you. Thirty seconds each, and no reminder comes from the organisers.\n\nSame sitting: check the name on each pass matches the photo ID you'll carry. One change allowed, only now. Your tickets read JAISHANKAR RAJAGOPALAN."},
+ {d:"2026-12-15",s:"10:00",ist:1,t:"Pre-registered — done",k:"",x:"Both of you, 15 Dec. Names verified against the passports: Jaishankar Rajagopalan on both of yours.\n\nThe QR codes arrived as attachments on the two Eventpop confirmations. Those attachments are what you hand over at the desk — keep them in Photos, not in your inbox."},
  {d:"2026-12-16",all:1,t:"Bangkok arrival night locks",k:"",x:"Last day to change the 24–25 Dec night."},
  {d:"2026-12-20",all:1,t:"Festival week locks",k:"warn",x:"Last day any Bangkok accommodation decision can change."},
  {d:"2026-12-21",s:"10:00",ist:1,t:"File the TDAC — both of you",k:"crit",x:"Opens today, 72 hours before arrival. Free.\n\nONLY tdac.immigration.go.th — type it by hand. Cloned sites charge $10–90 for a free form and harvest passport data. Screenshot the QR.\n\nSend Felix the link and this warning."},
@@ -164,7 +164,7 @@ const EV=[
  {d:"2026-12-28",s:"13:30",t:"Grab to the airport",k:"",x:"FD3422 at 15:00, back into Don Mueang 16:10. Check out by noon and leave the bags at the desk.\n\nNo wristband desk is open today — nothing to collect in advance."},
  {d:"2026-12-28",s:"17:30",t:"Back at Kingston Suites",k:"",x:"Collect the suitcases. Early night — the festival opens at 15:00 tomorrow and runs nine hours.",w:"Kingston Suites"},
 
- {d:"2026-12-29",s:"15:00",u:"21:00",t:"Collect wristbands",k:"crit",x:"Window is 15:00–21:00 today. THE DESK IS AT SIAM PARAGON even though the party is on the river — build in the detour.\n\nBring the QR from pre-registration and photo ID. The names must match.\n\nNothing could be collected before today.",w:"Siam Paragon 4F"},
+ {d:"2026-12-29",s:"15:00",u:"21:00",t:"Collect wristbands",k:"crit",x:"Window is 15:00–21:00 today. THE DESK IS AT SIAM PARAGON even though the party is on the river — build in the detour.\n\nYou need the JOCK BALL QR today — ref XE24UW, the later of the two confirmations. Plus your passport; the names are checked.\n\nOnly you can collect yours. Anyone picking up for someone else needs ID matching that ticket.\n\nNothing could be collected before today.",w:"Siam Paragon 4F"},
  {d:"2026-12-29",s:"15:30",u:"23:59",t:"Jock Ball",k:"hot",dress:"White swimwear",x:"Runs 15:00 to midnight. Out on the river — taxi, not the train.\n\nNine hours, much of it in daylight. Sunscreen, cap, pace it.",w:"The River Club",check:"jock"},
  {d:"2026-12-30",s:"11:00",u:"18:00",t:"Welcome Center open",k:"",x:"11:00–18:00 today and only today. The organiser recommends it over the venue desk.",w:"Siam Discovery 4F"},
  {d:"2026-12-30",s:"19:30",t:"AGM",k:"hot",dress:"Glow wild",x:"Doors 19:30, be in before 21:00.\n\nOutfit: CellBlock 13 harness-and-jock set plus UV paint on chest, arms and face. The red trim is a true red and goes dark under blacklight — the paint does all the glowing.",w:"Paragon Hall",check:"night"},
@@ -227,11 +227,14 @@ const PLACES=[
 const RULES=[
  ["crit","No re-entry","Not permitted at any night party. Leave and the night is over — eat before, or inside."],
  ["crit","ID every night","Government photo ID showing date of birth. Minimum age 20. Carry your passport."],
- ["crit","Names must match","The name on your wristband pre-registration has to match that ID. Changeable once, only at pre-registration."],
+ ["crit","Guard the wristband","Lost or stolen is NOT replaced — you rebuy the pass at final tier price and any credit loaded on it is gone. Cut or damaged is 500 baht, and the credit only moves across if you bring the old band with you."],
+ ["warn","What security takes off you","Outside food and drink, vapes and chewing gum are all prohibited, and every bag is searched. Mints are fine."],
  ["warn","Entry cut-off","No entry after midnight on night parties. The 22:00 cut-off is for single-night tickets, not your all-nights pass — but 21:00 is still the sensible target."],
  ["warn","Bag check","100 baht, cash only, every event. Bags searched, capped at 10 × 10 inches. No lockers, no changing areas."],
  ["","Cashless inside","The wristband is your wallet. Topping up by card has a 500 baht minimum, so load once or carry cash."],
  ["","80% white","Only the Main Event on 2 January has a hard rule on the outfit."],
+ ["","Names already match","Pre-registration was done on 15 December and both passes read as the passports do. Nothing to fix — just carry the passport, because they check it against the QR."],
+ ["","Collect your own","Someone else can pick up a wristband only with ID matching the name on that ticket. You can't fetch Felix's and he can't fetch yours."],
  ["","Getting home","The hotel shuttle stops at 22:00. BTS and MRT run to about 02:00. Grab surges badly on NYE — walk 20 minutes clear of the venue before opening the app."],
  ["","Money","Felix paid both hotels: you owe him $294 for Bangkok and $70 for Chiang Mai, less the $61 dinner deposit you paid. Settle after the December charges."],
  ["","No arrival fee","The proposed Thai tourist fee is still unapproved. Any site asking you to pay one before this trip is a scam, as is any site charging for the TDAC."]
@@ -436,7 +439,7 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-15-1";
+const BUILD="bkk-2026-12-15-2";
 
 function renderFoot(){
   $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
