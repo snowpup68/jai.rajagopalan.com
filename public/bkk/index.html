@@ -300,15 +300,16 @@ const SHOTS=[
 ];
 const ANYTIME=[
  "EVERYTHING you would use goes in the shared album, the same day. Both of you",
+ "THE ALBUM IS THE SHORTLIST, NOT THE BACKUP. Delete nothing from the camera roll",
+ "Back up once a day on hotel wifi. Do not fly home with eleven days on one phone",
  "One clip of Felix every single day",
  "One clip of YOU every day — hand the phone over, nobody does this and everybody regrets it",
  "Transitions: trains, taxis, corridors, escalators. Boring to shoot, they are the glue",
  "The Thai address on your phone being shown to a driver",
- "The app itself — it's part of the story"
+ "The app, three times: the countdown before you go, the Now tab mid-trip while you are actually using it, and Trip ended on the 4th"
 ];
 const AFTER=[
  "ONE CUT, for your followers. The order is the trip's order: out, Christmas Eve, Chiang Mai, the festival, the gates",
- "Back up to the cloud once a day on hotel wifi. Do not fly home with it all on one phone",
  "Use Instagram's own audio library. An outside track gets muted or region-blocked",
  "Keep the best sixty seconds, not the best three minutes"
 ];
@@ -560,7 +561,7 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-18-3";
+const BUILD="bkk-2026-12-18-4";
 
 function todayShots(){
   const d=dayKey(TZ,new Date(now())), s=shotsLeft(d);
