@@ -107,6 +107,7 @@ footer .build{margin-top:8px;font-size:11px;letter-spacing:.04em;opacity:.65}
   <section id="v-days" hidden></section>
   <section id="v-places" hidden></section>
   <section id="v-rules" hidden></section>
+  <section id="v-shots" hidden></section>
 
   <footer id="foot"></footer>
 </div>
@@ -116,6 +117,7 @@ footer .build{margin-top:8px;font-size:11px;letter-spacing:.04em;opacity:.65}
   <button role="tab" data-v="days" aria-selected="false"><span class="ic">▤</span>Days</button>
   <button role="tab" data-v="places" aria-selected="false"><span class="ic">◈</span>Places</button>
   <button role="tab" data-v="rules" aria-selected="false"><span class="ic">✸</span>Rules</button>
+  <button role="tab" data-v="shots" aria-selected="false"><span class="ic">▣</span>Shots</button>
 </nav>
 
 <script>
@@ -222,6 +224,90 @@ const PLACES=[
   q:"Le Bis Hotel, 166/26 Chang Khlan Road, Chiang Mai",c:"18.7762668,98.998427",dm:"driving",
   th:"ถนนช้างคลาน ตำบลช้างคลาน อำเภอเมือง เชียงใหม่ (ใกล้ไนท์บาซาร์)",
   x:"25–28 Dec. Breakfast 06:30–10:00. Outdoor pool, free luggage storage.\nVoucher 18536750519 — quote it at the desk. Felix is the only name on it, so he checks in.\nNight Bazaar block; Gay Soi 6 is a few minutes."}
+];
+
+/* ---------- the reel ----------
+   Capture plan for an Instagram reel cut after the trip. Decided 18 Dec: the whole
+   trip with the festival as the climax, and NO IDENTIFIABLE FACES in party crowds —
+   settled in advance so it isn't a judgement call at 2am on a dancefloor.
+   The organiser permits phones and non-professional cameras; professional rigs are
+   prohibited. The restraint here is other people's privacy, not their rules. */
+const CRAFT=[
+ "Vertical. Always. Horizontal footage cropped to 9:16 loses two thirds of the frame.",
+ "Count to five. Anything shorter than five seconds is unusable in an edit.",
+ "Wide, then tight, of the same thing. Two clips, ten seconds, and the cut writes itself.",
+ "Hold still. No panning unless you mean it — a slow drift reads as a mistake.",
+ "Dark rooms: tap and hold to lock exposure BEFORE you record, or the phone hunts all clip.",
+ "No identifiable faces in party crowds. Already decided — don't reopen it at 2am."
+];
+const SHOTS=[
+ {d:"2026-12-23",items:[
+   "Piece to camera at BLR, ten seconds: where you're going and what you expect",
+   "The packed bags by the door, before they leave the flat",
+   "The departure board with TG326 on it",
+   "Wide of the terminal at 1am — empty, lit, nobody about"]},
+ {d:"2026-12-24",items:[
+   "Window seat on descent into Bangkok — hold it steady, eight seconds",
+   "First street-level clip outside the hotel at eight — Sukhumvit waking up",
+   "Yunomori: the entrance and the sign ONLY. No phones inside a bath house",
+   "Felix arriving — the actual reunion, however messy the shot",
+   "Enoteca: the table and the glasses, not the food"]},
+ {d:"2026-12-25",items:[
+   "Don Mueang gate, five seconds",
+   "Chiang Mai from the air on the way down",
+   "The pool at Le Bis, filmed from water level",
+   "Night Bazaar: one slow wide, then one tight on a single stall"]},
+ {d:"2026-12-26",items:[
+   "Wualai: a slow push straight down the middle of the street",
+   "One stall holder's hands, making something",
+   "Felix from behind, walking ahead of you through the crowd"]},
+ {d:"2026-12-27",items:[
+   "The steps up to Doi Suthep, from the bottom looking up",
+   "The bells, or the gold — tight, not wide. Everyone shoots this wide",
+   "Nimman coffee from directly overhead"]},
+ {d:"2026-12-28",items:[
+   "The suitcases handed back at Kingston — the trip turning over",
+   "ALL FIVE OUTFIT FLAT-LAYS, in window light. Do them tonight while the evening is empty",
+   "The wristband-free wrist, for the before shot"]},
+ {d:"2026-12-29",items:[
+   "The wristband going on at Siam Paragon",
+   "The river from the taxi crossing it",
+   "Jock Ball: wide from the back of the crowd, nobody identifiable",
+   "Your own feet and the water, from where you're sitting"]},
+ {d:"2026-12-30",items:[
+   "UV paint going on, in the hotel mirror",
+   "AGM: lights, hands, confetti — no faces",
+   "Close on your own arm glowing under the blacklight"]},
+ {d:"2026-12-31",items:[
+   "Leopard shirt and harness in the mirror before you leave",
+   "Midnight — the room and the noise, no faces",
+   "The street outside at 1am"]},
+ {d:"2027-01-01",items:[
+   "The empty day: late breakfast, the quiet, the recovery",
+   "Military Ball: the room from the back or above"]},
+ {d:"2027-01-02",items:[
+   "The all-white outfit in the mirror before you go",
+   "Main Event: the widest shot of the room you can get",
+   "The last confetti drop"]},
+ {d:"2027-01-03",items:[
+   "The two of you doing absolutely nothing",
+   "Haircut or nails — hands and chair, close"]},
+ {d:"2027-01-04",items:[
+   "Piece to camera, fifteen seconds: what the eleven days actually were",
+   "The wristband coming off",
+   "Suvarnabhumi, parting at the gates. This is the shot the reel ends on"]}
+];
+const ANYTIME=[
+ "One clip of Felix every single day",
+ "One clip of YOU every day — hand the phone over, nobody does this and everybody regrets it",
+ "Transitions: trains, taxis, corridors, escalators. Boring to shoot, they are the glue",
+ "The Thai address on your phone being shown to a driver",
+ "The app itself — it's part of the story"
+];
+const AFTER=[
+ "Back up to the cloud once a day on hotel wifi. Do not fly home with it all on one phone",
+ "Use Instagram's own audio library. An outside track gets muted or region-blocked",
+ "Keep the best sixty seconds, not the best three minutes"
 ];
 
 const RULES=[
@@ -334,6 +420,8 @@ function renderNow(){
          (e.w?'<div class="where muted">◈ '+esc(e.w)+'</div>':'')+'</div>';
     });
   }
+  const sh=todayShots();
+  if(sh) h+='<h2>Shots</h2>'+sh;
   if(!h) h='<div class="card"><h3>Nothing scheduled</h3></div>';
   $("v-now").innerHTML=h;
 }
@@ -428,6 +516,36 @@ function renderPlaces(){
   $("v-places").innerHTML=h;
 }
 
+function shotList(key, items){
+  const st=store[key]||{};
+  return '<ul class="check" data-key="'+esc(key)+'">'+items.map((it,i)=>
+    '<li class="'+(st[i]?"done":"")+'" data-i="'+i+'"><span class="bx">\u2713</span><span>'+esc(it)+'</span></li>').join("")+'</ul>';
+}
+function shotsLeft(d){
+  const g=SHOTS.find(x=>x.d===d); if(!g) return null;
+  const st=store["shot|"+d]||{};
+  return {total:g.items.length, left:g.items.filter((_,i)=>!st[i]).length, group:g};
+}
+function renderShots(){
+  const todayKey=dayKey(TZ,new Date(now()));
+  let h='<h2>Shots for the reel</h2>';
+  h+='<div class="card"><div class="when">Six rules</div><h3>Before you press record</h3>'+
+     '<div class="detail">'+CRAFT.map(esc).join("\n")+'</div></div>';
+  SHOTS.forEach(g=>{
+    const dt=new Date(Date.parse(g.d+"T12:00:00Z"));
+    const lbl=dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+    const isToday=g.d===todayKey, past=g.d<todayKey;
+    h+='<div class="card'+(isToday?" hot":"")+'" style="'+(past?"opacity:.55":"")+'">'+
+       '<div class="when">'+esc(lbl)+(isToday?" \u00b7 today":"")+'</div>'+
+       shotList("shot|"+g.d, g.items)+'</div>';
+  });
+  h+='<div class="card"><div class="when">Any day</div><h3>The habits</h3>'+
+     shotList("shot|anytime", ANYTIME)+'</div>';
+  h+='<div class="card"><div class="when">When you get home</div><h3>Before you edit</h3>'+
+     '<div class="detail">'+AFTER.map(esc).join("\n")+'</div></div>';
+  $("v-shots").innerHTML=h;
+}
+
 function renderRules(){
   let h='<h2>The rules that bite</h2>';
   RULES.forEach(r=>{
@@ -439,7 +557,14 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-15-2";
+const BUILD="bkk-2026-12-18-1";
+
+function todayShots(){
+  const d=dayKey(TZ,new Date(now())), s=shotsLeft(d);
+  if(!s || !s.left) return "";
+  return '<div class="card"><div class="when">Shots \u00b7 '+s.left+' of '+s.total+' left today</div>'+
+         '<h3>For the reel</h3>'+shotList("shot|"+d, s.group.items)+'</div>';
+}
 
 function renderFoot(){
   $("foot").innerHTML="Works with no signal — everything is stored on the phone. "+
@@ -447,13 +572,13 @@ function renderFoot(){
     '<div class="build mono">'+esc(BUILD)+'</div>';
 }
 
-function renderAll(){renderHeader();renderNow();renderDays();renderPlaces();renderRules();renderFoot()}
+function renderAll(){renderHeader();renderNow();renderDays();renderPlaces();renderRules();renderShots();renderFoot()}
 
 /* ---------- interaction ---------- */
 document.querySelectorAll("nav button").forEach(b=>{
   b.addEventListener("click",()=>{
     document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
-    ["now","days","places","rules"].forEach(v=>{$("v-"+v).hidden = v!==b.dataset.v});
+    ["now","days","places","rules","shots"].forEach(v=>{$("v-"+v).hidden = v!==b.dataset.v});
     window.scrollTo(0,0);
   });
 });
@@ -462,7 +587,10 @@ document.addEventListener("click",ev=>{
   if(li){
     const ul=li.closest("ul.check"), key=ul.dataset.key, i=li.dataset.i;
     store[key]=store[key]||{}; store[key][i]=!store[key][i]; save();
-    li.classList.toggle("done",!!store[key][i]);
+    // A shot list is rendered in two places at once — Now and Shots. Toggle every copy,
+    // or ticking it in one tab leaves the other lying until the next render.
+    document.querySelectorAll('ul.check[data-key="'+key.replace(/"/g,'\\"')+'"] li[data-i="'+i+'"]')
+      .forEach(x=>x.classList.toggle("done",!!store[key][i]));
     return;
   }
   // If the Google Maps app takes the tap, this page is backgrounded and document.hidden
