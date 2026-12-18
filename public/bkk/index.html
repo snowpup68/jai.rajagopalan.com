@@ -264,7 +264,8 @@ const SHOTS=[
  {d:"2026-12-27",items:[
    "The steps up to Doi Suthep, from the bottom looking up",
    "The bells, or the gold — tight, not wide. Everyone shoots this wide",
-   "Nimman coffee from directly overhead"]},
+   "Nimman coffee from directly overhead",
+   "Shoot Chiang Mai harder than feels necessary — the public cut rests on these three days"]},
  {d:"2026-12-28",items:[
    "The suitcases handed back at Kingston — the trip turning over",
    "ALL FIVE OUTFIT FLAT-LAYS, in window light. Do them tonight while the evening is empty",
@@ -298,6 +299,7 @@ const SHOTS=[
    "Suvarnabhumi, parting at the gates. This is the shot the reel ends on"]}
 ];
 const ANYTIME=[
+ "EVERYTHING you would use goes in the shared album, the same day. Both of you",
  "One clip of Felix every single day",
  "One clip of YOU every day — hand the phone over, nobody does this and everybody regrets it",
  "Transitions: trains, taxis, corridors, escalators. Boring to shoot, they are the glue",
@@ -305,6 +307,7 @@ const ANYTIME=[
  "The app itself — it's part of the story"
 ];
 const AFTER=[
+ "ONE CUT, for your followers. The order is the trip's order: out, Christmas Eve, Chiang Mai, the festival, the gates",
  "Back up to the cloud once a day on hotel wifi. Do not fly home with it all on one phone",
  "Use Instagram's own audio library. An outside track gets muted or region-blocked",
  "Keep the best sixty seconds, not the best three minutes"
@@ -557,7 +560,7 @@ function renderRules(){
 /* Keep BUILD identical to CACHE in sw.js. It is shown in the footer so the version on the
    phone can be read at a glance — otherwise the only way to tell whether an update landed
    is to spot a visual difference, which is no way to check anything. */
-const BUILD="bkk-2026-12-18-1";
+const BUILD="bkk-2026-12-18-3";
 
 function todayShots(){
   const d=dayKey(TZ,new Date(now())), s=shotsLeft(d);
