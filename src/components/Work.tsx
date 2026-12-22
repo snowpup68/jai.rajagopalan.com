@@ -121,7 +121,7 @@ const eras: Era[] = [
         when: "2006 — 2007",
         title: "Assistant Procurement Officer",
         org: "City of Chicago · Department of Procurement Services",
-        what: "Project manager for the Online Economic Disclosure Statement system, replacing a paper submission-and-approval process. Gathered requirements, translated them for IT, ran QA and coordinated user acceptance testing. Also built the department's portal — specification library, contract finder, training calendar.",
+        what: "Project manager for the Online Economic Disclosure Statement system, replacing a paper submission-and-approval process. Gathered requirements, translated them for IT, ran QA and coordinated user acceptance testing. Also built the department's portal — specification library, contract finder, training calendar. Twenty years on, the descendant of that disclosure system is still what every contractor doing business with the City files through.",
       },
       {
         when: "2001 — 2006",
@@ -166,7 +166,7 @@ const eras: Era[] = [
 export default function Work() {
   return (
     <section id="work">
-      <p className="eyebrow">02 — Work</p>
+      <p className="eyebrow">Work</p>
       <h2 className="section-title">The whole record</h2>
       <p className="section-intro">
         Everything, in order, since 1 August 1991. Hands-on and running teams, alternately,

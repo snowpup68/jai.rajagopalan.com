@@ -1,13 +1,12 @@
 const education = [
   { year: "2010", credential: "Certificate in Business Project Management", where: "New York University" },
   { year: "1990", credential: "Bachelor of Engineering, Electronics", where: "Bangalore University" },
-  { year: "1988", credential: "Diplôme Supérieur, Littérature", where: "Alliance Française, Bangalore" },
 ];
 
 export default function Education() {
   return (
     <section id="education">
-      <p className="eyebrow">04 — Education</p>
+      <p className="eyebrow">Education</p>
       <h2 className="section-title">Education</h2>
       <ul className="edu">
         {education.map((e) => (

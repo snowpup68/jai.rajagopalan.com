@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { site, cloudflareAnalyticsToken } from "@/lib/site";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
+  title: { default: site.title, template: `%s — ${site.name}` },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     siteName: site.name,
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        {children}
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         {cloudflareAnalyticsToken && (
           <script
             type="module"
