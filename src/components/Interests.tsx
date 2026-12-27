@@ -41,11 +41,27 @@ export default function Interests() {
 
         <article className="card">
           <h3>Languages</h3>
-          <p>
-            English natively. French from a Diplôme Supérieur in literature at the Alliance Française,
-            Bangalore, 1988.
-          </p>
-          <p>German since Munich in 1992. I reached C1 with the Goethe-Institut in 2026.</p>
+          {/*
+            No flags. English has no single nation behind it, and a flag is
+            read as affiliation in a way a language name is not — which also
+            settled Hebrew. The mono label is the same face as the section
+            eyebrows, so the list sits inside the existing type system.
+          */}
+          <dl className="langs">
+            <dt>English</dt>
+            <dd>Natively.</dd>
+
+            <dt>German</dt>
+            <dd>Since Munich in 1992. I reached C1 with the Goethe-Institut in 2026.</dd>
+
+            <dt>French</dt>
+            <dd>
+              From a Diplôme Supérieur in literature at the Alliance Française, Bangalore, 1988.
+            </dd>
+
+            <dt>Hebrew</dt>
+            <dd>Beginner&apos;s knowledge.</dd>
+          </dl>
         </article>
       </div>
     </section>

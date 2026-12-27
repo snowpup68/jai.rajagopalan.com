@@ -281,3 +281,30 @@ section { padding: 4.5rem 0; border-top: 1px solid var(--rule); }
 @media (max-width: 34rem) {
   .worldmap { margin-bottom: 2.25rem; }
 }
+
+/* ---- language list, in the Languages card on /away -------------------- */
+/* Label column in the mono eyebrow face rather than flags: English has no
+   single nation behind it, and a flag reads as affiliation where a language
+   name does not. */
+.langs {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  column-gap: .75rem;
+  row-gap: .7rem;
+  margin: 0;
+  align-items: baseline;
+}
+.langs dt {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint);
+  padding-top: .12em;
+}
+.langs dd { margin: 0; font-size: .93rem; color: var(--ink-soft); }
+
+/* Below the card's two-column width the label column starves the text, so
+   stack instead of squeezing. */
+@media (max-width: 24rem) {
+  .langs { grid-template-columns: 1fr; row-gap: .25rem; }
+  .langs dd { margin-bottom: .55rem; }
+  .langs dd:last-child { margin-bottom: 0; }
+}
