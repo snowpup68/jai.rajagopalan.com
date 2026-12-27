@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Contact from "@/components/Contact";
+import Canonical from "@/components/Canonical";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="wrap page">
+      <Canonical path="/contact" />
       <Contact />
     </div>
   );

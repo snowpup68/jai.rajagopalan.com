@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Built from "@/components/Built";
+import Canonical from "@/components/Canonical";
 
 export const metadata: Metadata = {
   title: "Built",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function BuiltPage() {
   return (
     <div className="wrap page">
+      <Canonical path="/built" />
       <Built />
     </div>
   );

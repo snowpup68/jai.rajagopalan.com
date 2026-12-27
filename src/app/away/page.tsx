@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Interests from "@/components/Interests";
+import Canonical from "@/components/Canonical";
 
 export const metadata: Metadata = {
   title: "Away from the desk",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function AwayPage() {
   return (
     <div className="wrap page">
+      <Canonical path="/away" />
       <Interests />
     </div>
   );
