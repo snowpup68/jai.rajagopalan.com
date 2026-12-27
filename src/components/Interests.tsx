@@ -1,3 +1,5 @@
+import WorldMap from "./WorldMap";
+
 export default function Interests() {
   return (
     <section id="interests">
@@ -8,6 +10,8 @@ export default function Interests() {
         where it left me.
       </p>
 
+      <WorldMap />
+
       <div className="cards">
         <article className="card">
           <h3>Skiing</h3>
@@ -17,8 +21,8 @@ export default function Interests() {
             a lot of lessons. Later I skied with groups out of New York.
           </p>
           <p>
-            Since then: the US, Austria, Switzerland and Japan. Chile and Argentina too, which means
-            some years I ski in August.
+            Since then: the US, Canada, Austria, France and Japan. Chile and Argentina too, which
+            means some years I ski in August.
           </p>
           <p>Twice over fifty miles an hour.</p>
         </article>

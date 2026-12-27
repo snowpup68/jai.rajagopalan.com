@@ -214,3 +214,70 @@ section { padding: 4.5rem 0; border-top: 1px solid var(--rule); }
 
 /* Three doors in a two-column grid leave a hole; let the last one span. */
 .doors > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---- world map on /away ------------------------------------------------ */
+/* The map is allowed to reach wider than the 46rem text column, but never
+   wider than the viewport — the header overflow bug on the five-page split
+   came from exactly this kind of assumption, so the cap is explicit. */
+.worldmap {
+  margin: 0 0 3rem;
+  width: min(56rem, calc(100vw - 2.5rem));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.worldmap svg { display: block; width: 100%; height: auto; }
+
+.worldmap-land path {
+  fill: color-mix(in srgb, var(--ink) 9%, var(--bg));
+  stroke: var(--bg);
+  stroke-width: .5;
+}
+.worldmap-land path.is-visited { fill: color-mix(in srgb, var(--accent) 55%, var(--bg)); }
+/* Zero-length round-capped strokes: constant size on screen whatever the
+   map's rendered width. The halo underneath keeps a dot legible where it sits
+   on top of a shaded country. */
+.worldmap-dots line {
+  stroke: var(--accent);
+  /* Screen pixels, not viewBox units, so the dots keep a usable size on a
+     phone without becoming blobs that swallow the Alps on a desktop. */
+  stroke-width: clamp(5px, .9vw, 9px);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.worldmap-halo line {
+  stroke: var(--bg);
+  stroke-width: clamp(8px, 1.45vw, 14px);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The map bleeds wider than the 46rem text column; its caption should not —
+   align it with the body copy above and below, or it reads as a misprint.
+   42.5rem is .wrap's 46rem less its 1.75rem of padding each side. */
+.worldmap figcaption { margin: .9rem auto 0; max-width: 42.5rem; }
+
+.worldmap-key {
+  display: flex; flex-wrap: wrap; gap: 1.1rem;
+  list-style: none; margin: 0 0 .6rem; padding: 0;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.worldmap-key li { display: flex; align-items: center; gap: .45rem; }
+.worldmap-key li::before { content: ""; width: 10px; height: 10px; }
+.key-visited::before {
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg));
+  border-radius: 1px;
+}
+.key-skied::before { background: var(--accent); border-radius: 50%; width: 8px; height: 8px; }
+
+.worldmap-places { margin: 0; font-size: .86rem; line-height: 1.7; color: var(--ink-soft); }
+.worldmap-places-label {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.worldmap-year { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 34rem) {
+  .worldmap { margin-bottom: 2.25rem; }
+}
