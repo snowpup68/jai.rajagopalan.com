@@ -64,7 +64,7 @@ export const SKI_PLACES: readonly SkiPlace[] = [
   // The Skiwelt, reached from Munich on the ski school bus: Scheffau, Brixen,
   // Kitzbühel. One dot for the region, centred on Scheffau.
   { name: "Skiwelt", where: "Austria", when: "1990s", lon: 12.26, lat: 47.49 },
-  { name: "Valle Nevado", where: "Chile", when: "2000s", lon: -70.25, lat: -33.36 },
+  { name: "Valle Nevado", where: "Chile", when: "2010", lon: -70.25, lat: -33.36 },
   { name: "Steamboat", where: "Colorado", when: "2012", lon: -106.8, lat: 40.46 },
   { name: "Sugarbush", where: "Vermont", when: "2013", lon: -72.9, lat: 44.14 },
   { name: "Niseko", where: "Japan", when: "2013", lon: 140.69, lat: 42.86 },
